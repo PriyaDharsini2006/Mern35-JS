@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Document</title> 
+</head>
+<body>
+    <h1>Counter</h1>
+    <p id="para">0</p>
+
+    <div>
+        <button id="increase">inc</button>
+        <button id="reset">reset</button>
+        <button id="decrease">dec</button>
+    </div>
+
+    <script>
+        const para=document.getElementById('para');
+        const increase=document.getElementById('increase');
+        const reset=document.getElementById('reset');
+        const decrease=document.getElementById('decrease');
+
+
+        // console.dir(para);
+
+        // var a=parseInt(para.textContent)
+        // console.log(typeof a);
+
+
+        increase.addEventListener("click",()=>{
+            para.textContent=parseInt(para.textContent)+1;
+        })
+
+
+        decrease.addEventListener("click",()=>{
+            para.textContent=parseInt(para.textContent)-1;
+        })
+
+
+        reset.addEventListener("click",()=>{
+            para.textContent=0;
+        })
+        
+    </script>
+</body>
+</html>
