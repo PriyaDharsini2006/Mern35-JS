@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Login Form</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div class="max-w-[100%]">
+        <div class="w-[90%] mx-auto flex h-screen flex justify-center items-center">
+            <div class="flex flex-col items-center border p-5 rounded-lg gap-5">
+                <h1>Form</h1>
+                <form id="form" novalidate>
+                    <div class="flex flex-col gap-2">
+                        <label>Email:</label>
+                        <input id="email" class="border border-black p-2 rounded" type="email" name="email" required>
+                        <p id="emailError" class="text-red-500"></p>
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <label>Password:</label>
+                        <input id="password" class="border border-black p-2 rounded" type="password" name="password" required>
+                        <p id="passwordError" class="text-red-500"></p>
+                    </div>
+
+                    <div class="flex items-center justify-center gap-5">
+                        <button class=" mt-4 p-2 hover:bg-green-700 rounded-lg bg-green-600 text-white transitio-all">Login</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const form=document.getElementById("form")
+        const email=document.getElementById("email")
+        const password=document.getElementById("password")
+        const emailError=document.getElementById("emailError")
+        const passwordError=document.getElementById("passwordError")
+
+
+        console.dir(emailError)
+        // console.dir(form)
+        // console.dir(email)
+        // console.dir(password)
+
+        form.addEventListener("submit",(e)=>{
+            e.preventDefault()
+            advanced(email.value,password.value)
+        })
+
+
+        var advanced=(email,password)=>{
+            var emailRegex=/^\S+@\S+\.\S+$/;
+            var passwordRegex=/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/
+
+            if(emailRegex.test(email))
+            {
+                console.log("Email is valid");
+                emailError.textContent="";
+            }
+            else{
+                // console.log("Email is invalid")
+                emailError.textContent="Email is invalid"
+            }
+
+            if(passwordRegex.test(password))
+            {
+                console.log("Password is valid")
+                passwordError.textContent="";
+            }
+            else{
+                // console.log("Password is invalid")
+                passwordError.textContent="Password is invalid"
+            }
+
+        }
+
+    </script>
+</body>
+</html>
